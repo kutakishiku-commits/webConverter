@@ -71,15 +71,6 @@ function renderHistory() {
     ? items.map(i => `<li>${i.text}<br><small>${i.time}</small></li>`).join("")
     : "<li>Clear,u should write at least 1 convert request</li>";
 }
-
-// Тёмная тема 
-function applyTheme(dark) {
-  document.body.classList.toggle("dark", dark);
-  $("themeBtn").textContent = dark ? "Light mode" : "Dark mode";
-  localStorage.setItem("dark", dark);
-}
-applyTheme(localStorage.getItem("dark") === "true");
-
 // cобытия
 $("convertBtn").addEventListener("click", convert);
 amountEl.addEventListener("keydown", (e) => { if (e.key === "Enter") convert(); });
