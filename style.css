@@ -4,16 +4,8 @@
   --text: #222;
   --muted: #666;
   --border: #e3e7f0;
-  --accent: #2962FF;
+  --accent: #4553ff;
 }
-body.dark {
-  --bg: #12141f;
-  --card: #1c1f2e;
-  --text: #eef0ff;
-  --muted: #a0a6c0;
-  --border: #31354d;
-}
-
 * { box-sizing: border-box; }
 
 body {
@@ -63,7 +55,7 @@ select, input {
   width: 100%;
   padding: 13px 12px;
   font: inherit;
-  font-size: 16px;          /* 16px — чтобы iPhone не зумил поле при фокусе */
+  font-size: 16px;          
   color: var(--text);
   background: var(--card);
   border: 1px solid var(--border);
@@ -104,7 +96,6 @@ select:focus, input:focus { outline: 2px solid var(--accent); outline-offset: 1p
 .history li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
 .history small { color: var(--muted); }
 
-/* Телефоны */
 @media (max-width: 480px) {
   .topbar { padding: 12px; }
   .card { margin: 16px auto; padding: 22px 18px; }
