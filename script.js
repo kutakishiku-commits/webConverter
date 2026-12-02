@@ -14,7 +14,7 @@ const fromEl = $("from"), toEl = $("to"), amountEl = $("amount");
 const convertedEl = $("converted"), rateEl = $("rate"), errorEl = $("error");
 const panel = $("historyPanel"), listEl = $("historyList");
 
-// выпадающие списки 
+// выпадающие списки
 for (const [code, name] of Object.entries(CURRENCIES)) {
   fromEl.add(new Option(`${code} - ${name}`, code));
   toEl.add(new Option(`${code} - ${name}`, code));
@@ -35,12 +35,12 @@ async function convert() {
 
   convertedEl.textContent = "...";
   try {
-    const response = await fetch(API_URL + from);          // запрос
+    const response = await fetch(API_URL + from);        
     if (!response.ok) throw new Error("NO RESPOND");
-    const data = await response.json();                    // ответ -> объект JS
+    const data = await response.json();                  
 
     if (data.result !== "success") throw new Error("API Error return");
-    const rate = data.rates[to];                           // курс from -> to
+    const rate = data.rates[to];                      
     if (!rate) throw new Error("No currency for this value");
 
     const result = amount * rate;
@@ -71,14 +71,14 @@ function renderHistory() {
     ? items.map(i => `<li>${i.text}<br><small>${i.time}</small></li>`).join("")
     : "<li>Clear,u should write at least 1 convert request</li>";
 }
-// cобытия
+
+// события
 $("convertBtn").addEventListener("click", convert);
 amountEl.addEventListener("keydown", (e) => { if (e.key === "Enter") convert(); });
 $("swapBtn").addEventListener("click", () => {
   [fromEl.value, toEl.value] = [toEl.value, fromEl.value];
   if (amountEl.value) convert();
 });
-$("themeBtn").addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")));
 $("historyBtn").addEventListener("click", () => { renderHistory(); panel.hidden = false; });
 $("closeBtn").addEventListener("click", () => panel.hidden = true);
 $("clearBtn").addEventListener("click", () => { localStorage.removeItem("history"); renderHistory(); });
