@@ -9,6 +9,7 @@
   --field: #333333;    /* текст в списках и поле суммы */
 }
 
+/* Тёмная тема: меняем только переменные */
 body.dark {
   --bg: #12141f;
   --card: #1c1f2e;
@@ -30,6 +31,7 @@ body {
   transition: background .25s, color .25s;
 }
 
+/* Кнопка вверху справа */
 .topbar {
   position: absolute;
   top: 27px;
@@ -48,10 +50,13 @@ body {
   cursor: pointer;
 }
 
+/* Колонка по центру: ширина 370px, на телефоне 92% экрана */
 .wrap {
   width: min(92%, 370px);
   margin: 107px auto 40px;
 }
+
+/* Карточка: высота 370px, как в макете (кнопка выходит за нижний край) */
 .card {
   height: 370px;
   padding: 30px 28px 0;
@@ -94,12 +99,12 @@ select, input {
   background: var(--card);
   border: 1px solid var(--border);
   border-radius: 8px;
-  appearance: none;           
+  appearance: none;            /* в макете у списков нет стрелки */
   -webkit-appearance: none;
 }
 input {
   padding-left: 11px;
-  border-color: transparent; 
+  border-color: transparent;   /* в макете у поля суммы нет рамки */
   -moz-appearance: textfield;
 }
 input::-webkit-inner-spin-button,
@@ -121,6 +126,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 }
 .btn-small:hover, .btn-main:hover { filter: brightness(1.08); }
 
+/* Converted / Rate под карточкой */
 .result {
   margin: 82px 0 0 28px;
   font-size: 14px;
@@ -129,7 +135,7 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
 .result p { margin: 0 0 8px; }
 .error { color: #e5484d; }
 
-/*Панель History*/
+/* Панель History (в макете её нет, оформлена в том же стиле) */
 .history {
   position: fixed;
   top: 0; right: 0;
@@ -140,21 +146,68 @@ select:focus-visible, input:focus-visible { outline: 2px solid var(--accent); ou
   background: var(--card);
   box-shadow: -6px 0 24px rgba(0, 0, 0, .15);
 }
-.history[hidden] { 
-  display: none; 
+.history[hidden] { display: none; }
+.history-head { display: flex; align-items: center; gap: 8px; }
+.history-head h2 { flex: 1; margin: 0; font-size: 20px; color: var(--accent); }
+.history ul { list-style: none; padding: 0; margin: 18px 0 0; }
+.history li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+.history small { color: var(--sub); }
+
+/* ===== Новые блоки ===== */
+.card { position: relative; }
+
+/* Swap: стоит справа в строке "To:", не сдвигая макет */
+.swap {
+  position: absolute;
+  top: 184px;
+  right: 28px;
+  width: 28px; height: 28px;
+  padding: 0;
+  font-size: 15px;
+  color: var(--accent);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  cursor: pointer;
 }
-.history-head { 
-  display: flex; align-items: center; gap: 8px; 
+
+.panel {
+  margin-top: 24px;
+  padding: 22px 24px;
+  background: var(--card);
+  border-radius: 16px;
 }
-.history-head h2 { 
-  flex: 1; margin: 0; font-size: 20px; color: var(--accent); 
+.panel h2 { margin: 0 0 12px; font-size: 18px; font-weight: 700; color: var(--accent); }
+.hint { margin: 0 0 12px; font-size: 12px; line-height: 18px; color: var(--sub); }
+
+.row { display: flex; gap: 8px; margin-bottom: 12px; }
+.row select { flex: 1; height: 36px; margin: 0; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+  display: inline-flex;
+  border: 1px solid var(--accent);
+  border-radius: 99px;
+  overflow: hidden;
 }
-.history ul { 
-  list-style: none; padding: 0; margin: 18px 0 0; 
+.chip button {
+  padding: 5px 10px;
+  font: 600 12px "Poppins", system-ui, sans-serif;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  cursor: pointer;
 }
-.history li { 
-  padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; 
-}
-.history small { 
-  color: var(--sub); 
-}
+
+#compareTable { width: 100%; margin-top: 12px; border-collapse: collapse; font-size: 13px; }
+#compareTable th { text-align: left; color: var(--sub); font-weight: 600; }
+#compareTable th, #compareTable td { padding: 7px 4px; border-bottom: 1px solid var(--border); }
+
+.range:not(.active) { color: var(--accent); background: transparent; border: 1px solid var(--accent); }
+#chart svg { display: block; width: 100%; height: auto; margin-top: 4px; }
+.chart-info { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--sub); }
+
+/* История: кнопка удаления у каждой записи */
+.history li { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.del { flex: none; width: 28px; height: 28px; font-size: 18px; color: var(--sub); background: none; border: 1px solid var(--border); border-radius: 50%; cursor: pointer; }
+.del:hover { color: #e5484d; border-color: #e5484d; }
