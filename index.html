@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="icons/photo_5408832649104663019_w.jpg">
 </head>
 <body>
   <header class="topbar">
@@ -24,6 +23,7 @@
       <label for="from">From:</label>
       <select id="from"></select>
 
+      <button id="swapBtn" class="swap" aria-label="Swap currencies">⇅</button>
       <label for="to">To:</label>
       <select id="to"></select>
 
@@ -38,6 +38,32 @@
       <p>Rate: <span id="rate"></span></p>
       <p id="error" class="error"></p>
     </div>
+
+    <section class="panel">
+      <h2>Favorites ★</h2>
+      <div class="row">
+        <select id="favSelect" aria-label="Currency to add"></select>
+        <button id="favAdd" class="btn-small">Add</button>
+      </div>
+      <div id="favList" class="chips"></div>
+    </section>
+
+    <section class="panel">
+      <h2>Compare currencies</h2>
+      <p class="hint">Converts the amount from “From” into your favorites at once.</p>
+      <button id="compareBtn" class="btn-small">Compare</button>
+      <table id="compareTable"></table>
+    </section>
+
+    <section class="panel">
+      <h2>Rate chart</h2>
+      <p id="chartTitle" class="hint">Pick “From” and “To”, then choose a period.</p>
+      <div class="row">
+        <button class="btn-small range" data-days="7">7 days</button>
+        <button class="btn-small range" data-days="30">30 days</button>
+      </div>
+      <div id="chart"></div>
+    </section>
   </main>
 
   <aside id="historyPanel" class="history" hidden>
