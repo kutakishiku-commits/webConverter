@@ -1,282 +1,80 @@
-:root {
-  --bg: #f5f8ff;       /* фон страницы */
-  --card: #ffffff;     /* карточка */
-  --accent: #4854fb;   /* кнопки и заголовок */
-  --text: #222222;     /* Converted / Rate */
-  --label: #555555;    /* From / To / Amount */
-  --sub: #666666;      /* подзаголовок */
-  --border: #e5e5e5;   /* рамка списков */
-  --field: #333333;    /* текст в списках и поле суммы */
-}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Currency Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <button id="historyBtn" class="btn-small">History</button>
+    <button id="themeBtn" class="btn-small">Dark mode</button>
+  </header>
 
-body.dark {
-  --bg: #12141f;
-  --card: #1c1f2e;
-  --text: #eef0ff;
-  --label: #a0a6c0;
-  --sub: #a0a6c0;
-  --border: #31354d;
-  --field: #eef0ff;
-}
+  <main class="wrap">
+    <section class="card">
+      <h1>Currency Converter</h1>
+      <p class="subtitle">Enter amount and select currencies</p>
 
-* { box-sizing: border-box; }
+      <label for="from">From:</label>
+      <select id="from"></select>
 
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: "Poppins", system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  transition: background .25s, color .25s;
-}
+      <button id="swapBtn" class="swap" aria-label="Swap currencies">⇅</button>
+      <label for="to">To:</label>
+      <select id="to"></select>
 
-/* Кнопка вверху справа */
-.topbar {
-  position: absolute;
-  top: 27px;
-  right: 18px;
-  display: flex;
-  gap: 9px;
-}
-.btn-small {
-  height: 33px;
-  padding: 0 15px;
-  font: 600 13px/1 "Poppins", system-ui, sans-serif;
-  color: #fff;
-  background: var(--accent);
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-}
+      <label for="amount">Amount:</label>
+      <input id="amount" type="number" inputmode="decimal" min="0" placeholder="Enter amount">
 
-.wrap {
-  width: min(92%, 370px);
-  margin: 107px auto 40px;
-}
-.card {
-  height: 370px;
-  padding: 30px 28px 0;
-  background: var(--card);
-  border-radius: 16px;
-}
+      <button id="convertBtn" class="btn-main">Convert</button>
+    </section>
 
-h1 {
-  margin: 0;
-  font-size: 25px;
-  line-height: 34px;
-  font-weight: 700;
-  color: var(--accent);
-}
-.subtitle {
-  margin: 4px 0 20px;
-  font-size: 13px;
-  line-height: 18px;
-  font-weight: 700;
-  color: var(--sub);
-}
+    <div class="result" aria-live="polite">
+      <p>Converted: <span id="converted"></span></p>
+      <p>Rate: <span id="rate"></span></p>
+      <p id="error" class="error"></p>
+    </div>
 
-label {
-  display: block;
-  margin: 0 0 13px;
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 700;
-  color: var(--label);
-}
+    <section class="panel">
+      <h2>Favorites ★</h2>
+      <div class="row">
+        <select id="favSelect" aria-label="Currency to add"></select>
+        <button id="favAdd" class="btn-small">Add</button>
+      </div>
+      <div id="favList" class="chips"></div>
+    </section>
 
-select, input {
-  display: block;
-  width: 100%;
-  height: 43px;
-  margin: 0 0 12px;
-  padding: 0 10px;
-  font: 400 13px "Poppins", system-ui, sans-serif;
-  color: var(--field);
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  appearance: none;            
-  -webkit-appearance: none;
-}
-input {
-  padding-left: 11px;
-  border-color: transparent;  
-  -moz-appearance: textfield;
-}
-input::-webkit-inner-spin-button,
-input::-webkit-outer-spin-button { 
--webkit-appearance: none; margin: 0;
-}
-input::placeholder { 
-color: var(--field); opacity: 1;
-}
-select:focus-visible, input:focus-visible { 
-outline: 2px solid var(--accent);
-outline-offset: 1px;
-}
+    <section class="panel">
+      <h2>Compare currencies</h2>
+      <p class="hint">Converts the amount from “From” into your favorites at once.</p>
+      <button id="compareBtn" class="btn-small">Compare</button>
+      <table id="compareTable"></table>
+    </section>
 
-.btn-main {
-  display: block;
-  width: 100%;
-  height: 44px;
-  margin: 0;
-  font: 600 14px "Poppins", system-ui, sans-serif;
-  color: #fff;
-  background: var(--accent);
-  border: 0;
-  border-radius: 8px;
-  cursor: pointer;
-}
-.btn-small:hover, .btn-main:hover { 
-filter: brightness(1.08);
-}
+    <section class="panel">
+      <h2>Rate chart</h2>
+      <p id="chartTitle" class="hint">Pick “From” and “To”, then choose a period.</p>
+      <div class="row">
+        <button class="btn-small range" data-days="7">7 days</button>
+        <button class="btn-small range" data-days="30">30 days</button>
+      </div>
+      <div id="chart"></div>
+    </section>
+  </main>
 
-.result {
-  margin: 82px 0 0 28px;
-  font-size: 14px;
-  line-height: 21px;
-}
-.result p {
-margin: 0 0 8px; 
-}
-.error { 
-color: #e5484d; 
-}
+  <aside id="historyPanel" class="history" hidden>
+    <div class="history-head">
+      <h2>History</h2>
+      <button id="clearBtn" class="btn-small">Clear</button>
+      <button id="closeBtn" class="btn-small">Close</button>
+    </div>
+    <ul id="historyList"></ul>
+  </aside>
 
-.history {
-  position: fixed;
-  top: 0; right: 0;
-  width: min(100%, 360px);
-  height: 100%;
-  padding: 20px;
-  overflow-y: auto;
-  background: var(--card);
-  box-shadow: -6px 0 24px rgba(0, 0, 0, .15);
-}
-.history[hidden] { display: none; }
-.history-head { display: flex; align-items: center; gap: 8px; }
-.history-head h2 { flex: 1; margin: 0; font-size: 20px; color: var(--accent); }
-.history ul { list-style: none; padding: 0; margin: 18px 0 0; }
-.history li { padding: 12px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
-.history small { color: var(--sub); }
-
-.card { position: relative; }
-
-.swap {
-  position: absolute;
-  top: 184px;
-  right: 28px;
-  width: 28px; height: 28px;
-  padding: 0;
-  font-size: 15px;
-  color: var(--accent);
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 50%;
-  cursor: pointer;
-}
-
-.panel {
-  margin-top: 24px;
-  padding: 22px 24px;
-  background: var(--card);
-  border-radius: 16px;
-}
-.panel h2 {
-margin: 0 0 12px; 
-font-size: 18px; 
-font-weight: 700; 
-color: var(--accent); }
-.hint { 
-margin: 0 0 12px; 
-font-size: 12px; 
-line-height: 18px; 
-color: var(--sub);
-}
-
-.row { 
-display: flex; 
-gap: 8px;
-margin-bottom: 12px; 
-}
-.row select { 
-flex: 1;
-height: 36px;
-margin: 0; }
-
-.chips { 
-display: flex; 
-flex-wrap: wrap; 
-gap: 8px; 
-}
-.chip {
-  display: inline-flex;
-  border: 1px solid var(--accent);
-  border-radius: 99px;
-  overflow: hidden;
-}
-.chip button {
-  padding: 5px 10px;
-  font: 600 12px "Poppins", system-ui, sans-serif;
-  color: var(--accent);
-  background: none;
-  border: 0;
-  cursor: pointer;
-}
-
-#compareTable { 
-width: 100%; 
-margin-top: 12px; 
-border-collapse: collapse; 
-font-size: 13px; 
-}
-#compareTable th { 
-text-align: left;
-color: var(--sub); 
-font-weight: 600;
-}
-#compareTable th, #compareTable td { 
-padding: 7px 4px; 
-border-bottom: 1px solid var(--border); 
-}
-
-.range:not(.active) { 
-color: var(--accent);
-background: transparent; 
-border: 1px solid var(--accent); 
-}
-#chart svg { 
-display: block; 
-width: 100%; 
-height: auto; 
-margin-top: 4px; 
-}
-.chart-info { 
-display: flex; 
-justify-content: 
-space-between; 
-margin-top: 6px;
-font-size: 11px; color: var(--sub);
-}
-
-.history li { 
-display: flex; 
-justify-content: space-between; 
-align-items: center; 
-gap: 12px;
-}
-.del {
-flex: none; 
-width: 28px; 
-height: 28px; 
-font-size: 18px; 
-color: var(--sub); 
-background: none;
-border: 1px solid var(--border); 
-border-radius: 50%; 
-cursor: pointer; 
-}
-.del:hover { 
-color: #e5484d; 
-border-color: #e5484d; 
-}
+  <script src="script.js"></script>
+</body>
+</html>
